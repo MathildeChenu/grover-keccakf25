@@ -23,11 +23,14 @@ Author: Mathilde Chenu, March 2026. <br>
 ## Before runnning the code:
 
 Install Python > 3.12 <br>
-Install qiskit > 2.0 and qiskit-aer (virtual environment is recommended) https://quantum.cloud.ibm.com/docs/en/guides/install-qiskit <br>
+Install qiskit == 2.2 (virtual environment is recommended) https://quantum.cloud.ibm.com/docs/en/guides/install-qiskit <br>
+Install qiskit-aer  <br>
+
+## To run the code with CPU:
+
+Use run_circuit_statevector in the run_circuit function. <br>
 Uncomment the tests you want to run on test_keccak_quantum.py <br>
 Execute test_keccak_quantum.py <br>
-
-## For a demonstration:
 
 Uncomment demo_grover_on_keccak_one_round() in the test_keccak_quantum.py file and execute test_keccak_quantum. <br>
 We recommend starting with one round if you only have a CPU, as computation will be slow. <br>
@@ -35,13 +38,13 @@ If you have GPU(s), you can happily move on to testing more rounds much faster. 
 
 ## To run the code with GPU(s) on a single node:
 
-Install qiskit-aer-gpu <br>
+Install qiskit-aer-gpu-cu11 (there seems to be an incompatibility between qiskit 2 and cuda12: https://github.com/Qiskit/qiskit-aer/issues/2336) <br>
 https://pypi.org/project/qiskit-aer-gpu/ <br>
-Use run_circuit_statevector_gpus instead of run_circuit_statevector <br>
+Use run_circuit_statevector_gpus instead of run_circuit_statevector in the run_circuit function<br>
 
 ## To run the code with GPU(s) on more than one node:
 
-Install qiskit-aer-gpu <br>
+Install qiskit-aer-gpu-cu11 (there seems to be an incompatibility between qiskit 2 and cuda12: https://github.com/Qiskit/qiskit-aer/issues/2336) <br>
 https://pypi.org/project/qiskit-aer-gpu/ <br>
 Use run_circuit_statevector_nodes instead of run_circuit_statevector <br>
 /!\ The transpile function only sees the memory available on the first node, and will throw an error if it is not large enough without looking for the space available on other nodes. Using several nodes requires getting ride of the transpile. <br>
